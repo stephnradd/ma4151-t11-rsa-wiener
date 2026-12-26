@@ -1,0 +1,359 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian, english]{babel}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Teorema}
+
+\definecolor{primary}{RGB}{24, 58, 107}
+\definecolor{muted}{RGB}{90, 98, 110}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary,
+    citecolor=primary
+}
+
+\title{
+    \textbf{\Large MA4151 Kriptografi -- Tugas Proyek Kelompok}\\
+    \vspace{0.3em}
+    \textbf{\large Topik 11: Reduksi ke Faktorisasi dan Serangan Wiener pada RSA}\\
+    \vspace{0.2em}
+    {\normalsize (Pengembangan: P11.3 -- Analisis RSA-CRT dengan $d_p, d_q$ Kecil)}
+}
+\author{
+    Rian (NIM: 10123026) \quad|\quad
+    Amar (NIM: 10123089) \quad|\quad
+    Mala (NIM: \dots) \\
+    Asep (NIM: \dots) \quad|\quad
+    Nabila (NIM: \dots)
+}
+\date{Program Studi Sarjana Matematika, Institut Teknologi Bandung \\ Desember 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\tableofcontents
+
+\newpage
+
+% ============================================================
+\section{Pendahuluan}
+% Penanggung jawab: Mala (target ~1,5 halaman)
+% Isi: motivasi, rumusan masalah, kontribusi kelompok, dan pilihan P11.3.
+
+\subsection{Latar Belakang dan Motivasi}
+% [Kosongkan untuk diisi]
+
+\subsection{Rumusan Masalah}
+% [Kosongkan untuk diisi]
+
+\subsection{Kontribusi Kelompok dan Pilihan Pengembangan}
+% [Kosongkan untuk diisi]
+
+% ============================================================
+\section{Landasan Teori}
+% Penanggung jawab: Rian (2.1), Amar (2.2), Mala (2.3), Asep (2.4) (target ~4-5 halaman)
+
+\subsection{Reduksi $(n, e, d)$ ke Faktorisasi (Algoritma Las Vegas)}
+Algoritma Las Vegas adalah algoritma nondeterministik yang memiliki karakteristik unik. Ketika algoritma ini memberikan suatu hasil, maka hasil tersebut dijamin benar. Karena sifat algoritma ini yang nondeterministik, perilakunya sulit dianalisis.  Bahkan dalam kasus-kasus di mana hasil teoretis memang ada, penerapan praktisnya seringkali sangat terbatas.  Algoritma Las Vegas diterapkan ke banyak bidang, salah satunya dalam Kriptografi. \\
+
+Salah satu usaha meretas sistemkripto RSA adalah mencari faktor nontrivial dari $n = pq$. Dengan mengetahui p dan q, nilai dari $\phi (n) = (p - 1)(q - 1)$ dapat mudah ditentukan yang kemudian dapat digunakan untuk menemukan fungsi dekripsi sistem tersebut.
+
+\noindent\textbf{Ide algoritma.} Karena \(ed\equiv 1\pmod{\varphi(n)}\), berlaku
+\[
+ed-1=k\varphi(n)
+\]
+untuk suatu bilangan bulat \(k\). Tulis
+\[
+ed-1=2^s r,\qquad r\ \mathrm{ganjil}.
+\]
+Untuk \(w\) yang koprima dengan \(n\), Teorema Euler memberikan
+\[
+w^{ed-1}\equiv 1\pmod n.
+\]
+Perhatikan rantai
+\[
+w^r,\quad w^{2r},\quad w^{4r},\quad \ldots,\quad w^{2^s r}\equiv 1\pmod n.
+\]
+Jika pada suatu langkah muncul \(x\) dengan
+\[
+x^2\equiv 1\pmod n,\qquad x\not\equiv \pm 1\pmod n,
+\]
+maka \(x\) adalah akar kuadrat nontrivial dari \(1\) modulo \(n\). Untuk \(n=pq\), hal ini berarti tanda \(x\) modulo \(p\) dan modulo \(q\) berbeda. Akibatnya
+\[
+\gcd(x-1,n)
+\]
+adalah faktor nontrivial dari \(n\), yaitu \(p\) atau \(q\).
+
+Algoritma ini bersifat Las Vegas: jika berhenti dan mengembalikan faktor, hasilnya selalu benar; hanya waktu jalannya yang probabilistik.
+\subsection{Reduksi $\phi(n)$ ke Faktorisasi}
+% Penanggung jawab: Amar (W11.2, Q11.2)
+
+\subsection{Kriptosistem Rabin dan Oracle Akar Kuadrat}
+% Penanggung jawab: Mala (W11.3, Q11.3)
+
+\subsection{Pecahan Lanjutan dan Teorema Wiener}
+% Penanggung jawab: Asep (W11.4, Q11.4)
+
+% ============================================================
+\section{Desain Algoritma dan Implementasi}
+% Penanggung jawab: Rian, Amar, Mala, Asep, Nabila (target ~3-4 halaman)
+
+\subsection{Arsitektur Repositori dan Fungsi Dasar}
+% Penanggung jawab: Rian (src/utils.py, tanpa library kriptografi siap pakai)
+
+\subsection{Pseudocode dan Analisis Kompleksitas}
+% [Kosongkan untuk diisi]
+
+\subsection{Tantangan Teknis dan Strategi Pengujian}
+% [Kosongkan untuk diisi]
+
+% ============================================================
+\section{Metodologi dan Hasil Eksperimen}
+% Penanggung jawab: Nabila, Rian, Amar (target ~3-4 halaman)
+
+\subsection{Parameter, Jumlah Ulangan, dan Reprodusibilitas}
+% Catat seed acak tetap dan estimasi waktu eksekusi (<= 30 menit).
+
+\subsection{Eksperimen Algoritma Las Vegas (W11.1 / Q11.6)}
+% Penanggung jawab: Rian & Nabila (data/las_vegas_trials.csv)
+
+\subsection{Eksperimen Oracle Akar Kuadrat Rabin (W11.3)}
+% Penanggung jawab: Mala (data/rabin_oracle_trials.csv)
+
+\subsection{Eksperimen Ambang Keberhasilan Serangan Wiener (W11.5 / Q11.5)}
+% Penanggung jawab: Nabila (data/wiener_sweep.csv)
+
+\subsection{Pengembangan P11.3: Analisis RSA-CRT dengan $d_p, d_q$ Kecil}
+% Penanggung jawab: Amar (data/crt_small_d.csv)
+
+% ============================================================
+\section{Analisis dan Jawaban Pertanyaan Topik}
+% Target ~2-3 halaman; rujuk bukti matematis dan data eksperimen.
+
+\subsection{Q11.1 [T] Peluang Sukses dan Harapan Percobaan Algoritma Las Vegas}
+\noindent\textbf{Pertanyaan.} Buktikan bahwa untuk tiap \(w\) yang dipilih acak, algoritma Las Vegas pada \(ed-1\) menghasilkan faktorisasi nontrivial dengan peluang \(\ge 1/2\). Berapa harapan jumlah percobaan?
+
+\medskip
+\noindent\textbf{Jawaban.}
+
+Misalkan \(n=pq\) dengan \(p,q\) prima ganjil berbeda, dan \(ed\equiv 1\pmod{\varphi(n)}\). Tulis
+\[
+M:=ed-1=2^s r,
+\qquad r\ \text{ganjil}.
+\]
+Algoritma Las Vegas memilih \(w\) acak, menghitung rantai
+\[
+w^r,\ w^{2r},\ w^{4r},\ldots,w^{2^s r}\equiv 1\pmod n,
+\]
+lalu mencari \(x\) dengan
+\[
+x^2\equiv 1\pmod n,\qquad x\not\equiv \pm 1\pmod n.
+\]
+Jika \(x\) ditemukan, maka \(\gcd(x-1,n)\) adalah faktor nontrivial dari \(n\). Jika \(w\) tidak koprima dengan \(n\), maka \(\gcd(w,n)\) langsung memberikan faktor nontrivial. Jadi kita cukup menganalisis kasus \(\gcd(w,n)=1\).
+
+\begin{lemma}
+	Untuk \(w\in \mathbb Z_n^*\), algoritma berhasil menemukan akar kuadrat nontrivial dari \(1\) modulo \(n\) jika dan hanya jika
+	\[
+	v_2(\operatorname{ord}_p(w))\ne v_2(\operatorname{ord}_q(w)).
+	\]
+\end{lemma}
+
+\begin{proof}
+	Tulis
+	\[
+	p-1=2^a u,\qquad q-1=2^b v,
+	\]
+	dengan \(u,v\) ganjil. Karena \(ed\equiv 1\pmod{\varphi(n)}\), maka \(ed-1\) habis dibagi \(p-1\) dan \(q-1\). Akibatnya \(u\mid r\) dan \(v\mid r\).
+	
+	Definisikan
+	\[
+	T_p:=v_2(\operatorname{ord}_p(w)),\qquad
+	T_q:=v_2(\operatorname{ord}_q(w)).
+	\]
+	Karena \(\operatorname{ord}_p(w)\mid p-1\mid M\) dan \(\operatorname{ord}_q(w)\mid q-1\mid M\), maka \(T_p,T_q\le s\). Rantai
+	\[
+	x_i:=w^{2^i r}\pmod n,\qquad i=0,1,\ldots,s,
+	\]
+	mencapai \(1\) modulo \(p\) pertama kali pada \(i=T_p\), dan mencapai \(1\) modulo \(q\) pertama kali pada \(i=T_q\). Jika \(T_p\ne T_q\), misalnya \(T_p<T_q\), maka pada \(i=T_q-1\),
+	\[
+	x_i\equiv 1\pmod p,\qquad x_i\equiv -1\pmod q.
+	\]
+	Jadi \(x_i^2\equiv 1\pmod n\), tetapi \(x_i\not\equiv \pm 1\pmod n\). Sebaliknya, jika \(T_p=T_q\), maka rantai mencapai \(1\) di kedua prima pada langkah yang sama; nilai sebelumnya adalah \(-1\) di kedua prima, sehingga modulo \(n\) nilainya adalah \(-1\). Tidak diperoleh akar nontrivial.
+\end{proof}
+
+Sekarang hitung peluang keberhasilan untuk \(w\) acak pada \(\mathbb Z_n^*\). Distribusi \(T_p\) dan \(T_q\) adalah sebagai berikut. Untuk grup siklik berorde \(2^a u\), dengan \(u\) ganjil, peluang \(v_2(\operatorname{ord}(w))=t\) adalah
+\[
+\Pr(T_p=0)=2^{-a},\qquad
+\Pr(T_p=t)=2^{t-a-1}\quad (1\le t\le a).
+\]
+Distribusi serupa berlaku untuk \(T_q\) dengan parameter \(b\). Tanpa mengurangi keumuman, misalkan \(a\le b\). Maka
+\[
+\Pr(T_p=T_q)
+=\sum_{t=0}^{a}\Pr(T_p=t)\Pr(T_q=t)
+=2^{-(a+b)}+\sum_{t=1}^{a}2^{t-a-1}2^{t-b-1}.
+\]
+Karena
+\[
+\sum_{t=1}^{a}4^t=\frac{4(4^a-1)}{3},
+\]
+diperoleh
+\[
+\Pr(T_p=T_q)
+=\frac{4^a+2}{3\cdot 2^{a+b}}.
+\]
+Karena \(a\le b\) dan \(a\ge 1\), maka
+\[
+\frac{4^a+2}{3\cdot 2^{a+b}}
+\le \frac{4^a+2}{3\cdot 4^a}
+\le \frac12.
+\]
+Jadi
+\[
+\Pr(T_p\ne T_q)
+=1-\Pr(T_p=T_q)\ge \frac12.
+\]
+Dengan lemma di atas, untuk \(w\in\mathbb Z_n^*\), peluang memperoleh faktor nontrivial adalah setidaknya \(1/2\).
+
+Jika \(w\) dipilih acak dari himpunan yang juga memuat bilangan tidak koprima dengan \(n\), maka setiap \(w\) dengan \(\gcd(w,n)>1\) langsung memberikan faktor nontrivial. Misalkan \(c\) adalah peluang \(w\) koprima dengan \(n\); jelas \(0\le c\le 1\). Maka
+\[
+\Pr(\text{sukses})
+\ge (1-c)+c\cdot \frac12
+=1-\frac c2
+\ge \frac12.
+\]
+Jadi peluang keberhasilan per percobaan paling sedikit \(1/2\).
+
+Akhirnya, karena percobaan-percobaan dilakukan secara independen dengan peluang sukses \(p_0\ge 1/2\), jumlah percobaan \(N\) sampai berhasil bersifat geometrik. Untuk setiap \(k\ge 0\),
+\[
+\Pr(N>k)\le \left(1-\frac12\right)^k=2^{-k}.
+\]
+Maka harapan jumlah percobaan adalah
+\[
+\mathbb E[N]
+=\sum_{k=0}^{\infty}\Pr(N>k)
+\le \sum_{k=0}^{\infty}2^{-k}
+=2.
+\]
+Jadi algoritma Las Vegas ini selalu benar jika berhenti, dan membutuhkan rata-rata paling banyak \(2\) percobaan untuk memperoleh faktor nontrivial dari \(n\).
+
+\subsection{Q11.2 [T] Ekuivalensi $\phi(n)$ vs Pengetahuan Jumlah $p+q$}
+% Penanggung jawab: Amar
+
+\subsection{Q11.3 [T] Ekuivalensi Oracle Akar Kuadrat pada Rabin vs RSA}
+% Penanggung jawab: Mala
+
+\subsection{Q11.4 [T] Derivasi Kondisi Wiener dan Asumsi $q < p < 2q$}
+% Penanggung jawab: Asep
+
+\subsection{Q11.5 [E] Ambang Empiris vs Teoretis Serangan Wiener}
+% Penanggung jawab: Nabila
+
+\subsection{Q11.6 [E] Histogram Percobaan $w$ pada Algoritma Las Vegas}
+% Penanggung jawab: Rian
+
+\subsection{Q11.7 [A] Praktik $e=65537$, $d$ Besar, dan Peran RSA-CRT}
+% Penanggung jawab: Amar
+
+% ============================================================
+\section{Kesimpulan, Keterbatasan, dan Saran Pengembangan}
+% Penanggung jawab: Amar (target ~1 halaman)
+
+\subsection{Kesimpulan}
+% [Kosongkan untuk diisi]
+
+\subsection{Keterbatasan}
+% [Kosongkan untuk diisi]
+
+\subsection{Saran Pengembangan}
+% [Kosongkan untuk diisi]
+
+% ============================================================
+\section{Refleksi Penggunaan AI}
+% Penanggung jawab: Amar (kompilasi tim, target ~0,5 halaman)
+
+\newpage
+
+% ============================================================
+\begin{thebibliography}{9}
+% Penanggung jawab: Amar (Lampiran C Daftar Pustaka Rujukan)
+
+\bibitem{stinson2018}
+D. R. Stinson and M. Paterson, \textit{Cryptography: Theory and Practice}, 4th ed. CRC Press, 2018.
+
+\bibitem{boneh1999}
+D. Boneh, ``Twenty years of attacks on the RSA cryptosystem,'' \textit{Notices of the AMS}, vol. 46, no. 2, pp. 203--213, 1999.
+
+\end{thebibliography}
+
+\newpage
+\appendix
+
+% ============================================================
+\section{Log Penggunaan AI}
+% Penanggung jawab: Amar (kompilasi dari seluruh anggota)
+
+\begin{tabularx}{\textwidth}{@{} c X X X X @{}}
+\toprule
+\textbf{No} & \textbf{Tujuan prompt} & \textbf{Ringkasan jawaban AI} & \textbf{Cara verifikasi} & \textbf{Perubahan/koreksi Anda} \\
+\midrule
+1 & & & & \\
+\addlinespace[1.5em]
+2 & & & & \\
+\addlinespace[1.5em]
+3 & & & & \\
+\addlinespace[1.5em]
+4 & & & & \\
+\addlinespace[1.5em]
+5 & & & & \\
+\addlinespace[1.5em]
+\bottomrule
+\end{tabularx}
+
+\vspace{1.5em}
+\noindent\textbf{(a) Jawaban awal untuk pertanyaan [T] sebelum memakai AI:}
+\vspace{4em}
+
+\noindent\textbf{(b) Contoh jawaban AI yang keliru/kurang tepat beserta koreksinya:}
+\vspace{4em}
+
+% ============================================================
+\section{Matriks Kontribusi}
+% Penanggung jawab: Mala
+
+\begin{tabularx}{\textwidth}{@{} c l l X l @{}}
+\toprule
+\textbf{No} & \textbf{NIM} & \textbf{Nama} & \textbf{Bagian} & \textbf{Peran} \\
+\midrule
+1 & & Rian & & \\
+2 & & Amar & & \\
+3 & & Mala & & \\
+4 & & Asep & & \\
+5 & & Nabila & & \\
+\bottomrule
+\end{tabularx}
+
+% ============================================================
+\section{Data Tambahan}
+% Penanggung jawab: Nabila / Rian
+
+\end{document}
