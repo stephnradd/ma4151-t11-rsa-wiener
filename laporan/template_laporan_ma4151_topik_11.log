@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.15)  26 DEC 2026 00:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.15)  26 DEC 2026 10:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -506,6 +506,10 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 48.
 (C:\Users\Rian\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+Overfull \hbox (35.40549pt too wide) in paragraph at lines 48--48
+ [][] 
+ []
+
 (template_laporan_ma4151_topik_11.toc [1
 
 {C:/Users/Rian/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}])
@@ -628,8 +632,8 @@ t changed.
  ) 
 Here is how much of TeX's memory you used:
  12534 strings out of 467441
- 199335 string characters out of 5408077
- 652055 words of memory out of 5000000
+ 199496 string characters out of 5408077
+ 652116 words of memory out of 5000000
  41632 multiletter control sequences out of 15000+600000
  642313 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -653,10 +657,10 @@ m/cmr8.pfb><C:/Users/Rian/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
 onts/cm/cmsy10.pfb><C:/Users/Rian/AppData/Local/Programs/MiKTeX/fonts/type1/pub
 lic/amsfonts/cm/cmsy8.pfb><C:/Users/Rian/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/public/amsfonts/symbols/msbm10.pfb>
-Output written on template_laporan_ma4151_topik_11.pdf (8 pages, 262087 bytes).
+Output written on template_laporan_ma4151_topik_11.pdf (8 pages, 263114 bytes).
 
 PDF statistics:
- 615 PDF objects out of 1000 (max. 8388607)
+ 618 PDF objects out of 1000 (max. 8388607)
  49 named destinations out of 1000 (max. 500000)
  281 words of extra memory for PDF output out of 10000 (max. 10000000)
 
