@@ -1,6 +1,4 @@
 from src.utils import is_perfect_square
-
-
 def factor_from_phi(n: int, phi: int) -> tuple[int, int] | None:
     if n <= 3 or phi <= 0 or phi >= n:
         return None

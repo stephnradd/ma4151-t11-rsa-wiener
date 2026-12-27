@@ -1,34 +1,3 @@
-"""Skrip orkestrasi utama proyek MA4151 Kriptografi - Topik 11.
-
-Menjalankan seluruh pipeline secara reprodusibel:
-    1. tests      -> Unit test via pytest (folder tests/)
-    2. las_vegas  -> W11.1 / Q11.6 : data/las_vegas_trials.csv    (Rian)
-    3. rabin      -> W11.3 / Q11.3 : data/rabin_oracle_trials.csv (Mala)
-    4. wiener     -> W11.5 / Q11.5 : data/wiener_sweep.csv        (Nabila)
-    5. crt        -> P11.3         : data/crt_small_d.csv         (Amar)
-    6. plots      -> Grafik laporan: data/figures/                (Nabila)
-
-Lokasi simpan yang disarankan: scripts/run_all.py
-(Tetap bekerja bila diletakkan di root repositori sebagai run_all.py.)
-
-Contoh pemakaian (dari root repositori atau Google Colab):
-    python scripts/run_all.py
-    python scripts/run_all.py --quick
-    python scripts/run_all.py --only las_vegas
-    python scripts/run_all.py --skip tests plots
-    python scripts/run_all.py --allow-missing
-    python scripts/run_all.py --seed 42 --quick --allow-missing
-
-Kontrak fungsi yang diharapkan pada tiap modul:
-    - src/reduction_d.py       : run_las_vegas_experiment(num_keys, trials_per_key, key_bits, seed, out_csv)
-    - src/rabin_oracle.py      : run_rabin_experiment(num_keys, trials_per_key, key_bits, seed, out_csv)
-    - src/exp_wiener.py        : run_wiener_sweep(bit_ratios, keys_per_ratio, key_bits, seed, out_csv)
-    - src/crt_small_d.py       : run_crt_small_d_experiment(num_keys, key_bits, seed, out_csv)
-    - scripts/generate_plots.py: generate_all_plots(data_dir, out_dir)
-      (fallback otomatis ke main(data_dir, out_dir) atau subproses skrip CLI
-      agar argumen run_all.py tidak membentur argparse di generate_plots.py)
-"""
-
 from __future__ import annotations
 
 import argparse

@@ -1,23 +1,3 @@
-"""Skrip pembuatan seluruh grafik laporan MA4151 Kriptografi - Topik 11.
-
-Membaca hasil eksperimen CSV dari direktori ``data/`` (secara default) dan
-menyimpan grafik resolusi tinggi ke ``data/figures/``:
-    1. data/las_vegas_trials.csv    -> fig_las_vegas_hist.png, fig_las_vegas_by_s.png
-    2. data/rabin_oracle_trials.csv -> fig_rabin_oracle.png
-    3. data/wiener_sweep.csv        -> fig_wiener_threshold.png, fig_wiener_cost.png
-    4. data/crt_small_d.csv         -> fig_crt_small_d.png
-
-Lokasi simpan yang disarankan: ``scripts/generate_plots.py``
-
-Contoh pemakaian (dari root repositori atau Google Colab):
-    python scripts/generate_plots.py
-    python scripts/generate_plots.py --data-dir data --out-dir data/figures
-    python scripts/generate_plots.py --formats png pdf --dpi 300
-
-Kontrak yang dipenuhi untuk ``scripts/run_all.py``:
-    generate_all_plots(data_dir, out_dir)
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -36,12 +16,9 @@ import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
 
-
-# Resolusi root repositori (aman dipanggil dari direktori kerja mana pun)
 _THIS_DIR = Path(__file__).resolve().parent
 ROOT = _THIS_DIR.parent if _THIS_DIR.name == "scripts" else _THIS_DIR
 
-# Palet warna akademik ramah buta warna
 COLORS = {
     "blue": "#2C6E91",
     "red": "#C44536",
@@ -52,10 +29,7 @@ COLORS = {
     "light_red": "#E8A59E",
     "gray": "#94A3B8",
 }
-
 Z_95 = 1.959963984540054
-
-
 def _apply_style() -> None:
     """Terapkan gaya matplotlib konsisten dan bersih untuk laporan LaTeX."""
     plt.rcParams.update(
@@ -89,7 +63,6 @@ def _apply_style() -> None:
         }
     )
 
-
 def _pick_col(df: pd.DataFrame, candidates: Sequence[str]) -> Optional[str]:
     """Cari nama kolom pertama yang tersedia (case-insensitive)."""
     lower_map = {col.lower(): col for col in df.columns}
@@ -97,7 +70,6 @@ def _pick_col(df: pd.DataFrame, candidates: Sequence[str]) -> Optional[str]:
         if cand.lower() in lower_map:
             return lower_map[cand.lower()]
     return None
-
 
 def _wilson_ci(successes: float, n: float, z: float = Z_95) -> tuple[float, float]:
     """Hitung interval kepercayaan Wilson 95% tanpa dependensi scipy."""
