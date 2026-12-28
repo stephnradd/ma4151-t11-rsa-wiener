@@ -15,8 +15,9 @@ Sebelum menjalankan kode ini di komputer Anda, pastikan _dependencies_ berikut s
 
 ## Langkah-Langkah Menjalankan Kode
 1. Fork repositori ini dengan perintah `git clone https://github.com/stephnradd/ma4151-t11-rsa-wiener`
-2. Dari root directory fork, klik kanan lalu pilih `Open in Terminal`
-3. Jalankan perintah ini `python scripts/run_all.py`
-4. Output kode ini ada di /data
+2. Pasang dependensi dengan `pip install -r requirements.txt`
+3. Dari root directory fork, klik kanan lalu pilih `Open in Terminal`
+4. Jalankan perintah ini `python scripts/run_all.py`
+5. Output kode ini ada di /data
 
 Terima kasih!
